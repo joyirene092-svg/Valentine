@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Proposal 💜❤️</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #c8a2c8, #ff4d4d);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+  }
+  h1 {
+    font-size: 2.5em;
+    margin: 20px;
+  }
+  p {
+    font-size: 1.3em;
+    margin: 20px;
+    max-width: 600px;
+  }
+  button {
+    background-color: #ff4d4d;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  button:hover {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<h1 id="title">Hi there 💜</h1>
+<p>Every smile of yours is a reminder of why I choose you, over and over again. Through the laughter, the challenges, the silence, and the noise—I want you. Not just today, but always.</p>
+<button id="yesBtn">Yes 💕</button>
+
+<canvas id="confetti"></canvas>
+
+<script>
+// Get name from URL
+const params = new URLSearchParams(window.location.search);
+const name = params.get('name') || "there";
+document.getElementById('title').innerText = `Hi ${name} 💜`;
+
+// Confetti Animation
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confettiPieces = [];
+for(let i=0; i<150; i++){
+  confettiPieces.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*6+4,
+    d: Math.random()*150+50,
+    color: `hsl(${Math.random()*360}, 100%, 75%)`,
+    tilt: Math.random()*10-10,
+    tiltAngleIncrement: Math.random()*0.07+0.05
+  });
+}
+
+function drawConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<confettiPieces.length;i++){
+    const p = confettiPieces[i];
+    ctx.beginPath();
+    ctx.lineWidth = p.r/2;
+    ctx.strokeStyle = p.color;
+    ctx.moveTo(p.x+p.tilt+p.r/4, p.y);
+    ctx.lineTo(p.x+p.tilt, p.y+p.tilt+p.r/4);
+    ctx.stroke();
+  }
+}
+
+function updateConfetti(){
+  for(let i=0;i<confettiPieces.length;i++){
+    const p = confettiPieces[i];
+    p.tiltAngle += p.tiltAngleIncrement;
+    p.y += (Math.cos(p.d)+3+p.r/2)/2;
+    p.tilt = Math.sin(p.tiltAngle)*15;
+    if(p.y > canvas.height){
+      p.x = Math.random()*canvas.width;
+      p.y = -20;
+    }
+  }
+}
+
+function animateConfetti(){
+  drawConfetti();
+  updateConfetti();
+  requestAnimationFrame(animateConfetti);
+}
+
+document.getElementById('yesBtn').addEventListener('click', ()=>{
+  animateConfetti();
+  alert(`Yay! 💕 ${name} said YES!`);
+});
+</script>
+
+</body>
+</html>
