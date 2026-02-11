@@ -7,8 +7,8 @@
 <style>
   body {
     margin: 0;
-    font-family: 'Arial', sans-serif;
-    background: linear-gradient(135deg, #c8a2c8, #ff4d4d);
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #d8b4f8, #ff4d4d);
     color: white;
     display: flex;
     flex-direction: column;
@@ -16,29 +16,41 @@
     align-items: center;
     height: 100vh;
     text-align: center;
+    overflow: hidden;
   }
+
   h1 {
-    font-size: 2.5em;
-    margin: 20px;
+    font-size: 2.2em;
+    margin: 10px;
   }
+
   p {
-    font-size: 1.3em;
-    margin: 20px;
+    font-size: 1.2em;
     max-width: 600px;
+    margin: 15px;
   }
+
   button {
     background-color: #ff4d4d;
     border: none;
     padding: 15px 30px;
     font-size: 1.2em;
     color: white;
-    border-radius: 10px;
+    border-radius: 12px;
     cursor: pointer;
     transition: transform 0.2s;
   }
+
   button:hover {
-    transform: scale(1.1) rotate(-5deg);
+    transform: scale(1.1);
   }
+
+  #responseMessage {
+    margin-top: 20px;
+    font-size: 1.4em;
+    display: none;
+  }
+
   canvas {
     position: fixed;
     top: 0;
@@ -50,34 +62,50 @@
 <body>
 
 <h1 id="title">Hi there 💜</h1>
-<p>Every smile of yours is a reminder of why I choose you, over and over again. Through the laughter, the challenges, the silence, and the noise—I want you. Not just today, but always.</p>
-<button id="yesBtn">Yes 💕</button>
+
+<p>
+Every smile of yours is a reminder of why I choose you, over and over again.
+Through the laughter, the challenges, the silence, and the noise—I want you.
+Not just today, but always.
+</p>
+
+<h2>Will you be my Valentine? 💕</h2>
+
+<button id="yesBtn">Yes 💖</button>
+
+<div id="responseMessage">
+You just made me the happiest person alive ❤️✨
+</div>
 
 <canvas id="confetti"></canvas>
 
 <script>
-// Get name from URL
 const params = new URLSearchParams(window.location.search);
 const name = params.get('name') || "there";
 document.getElementById('title').innerText = `Hi ${name} 💜`;
 
-// Confetti Animation
+const response = document.getElementById('responseMessage');
 const canvas = document.getElementById('confetti');
 const ctx = canvas.getContext('2d');
+
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
 let confettiPieces = [];
-for(let i=0; i<150; i++){
-  confettiPieces.push({
-    x: Math.random()*canvas.width,
-    y: Math.random()*canvas.height,
-    r: Math.random()*6+4,
-    d: Math.random()*150+50,
-    color: `hsl(${Math.random()*360}, 100%, 75%)`,
-    tilt: Math.random()*10-10,
-    tiltAngleIncrement: Math.random()*0.07+0.05
-  });
+
+function createConfetti() {
+  confettiPieces = [];
+  for(let i=0; i<150; i++){
+    confettiPieces.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height - canvas.height,
+      r: Math.random()*6+4,
+      d: Math.random()*150+50,
+      color: `hsl(${Math.random()*360}, 100%, 75%)`,
+      tilt: Math.random()*10-10,
+      tiltAngleIncrement: Math.random()*0.07+0.05
+    });
+  }
 }
 
 function drawConfetti(){
@@ -97,11 +125,11 @@ function updateConfetti(){
   for(let i=0;i<confettiPieces.length;i++){
     const p = confettiPieces[i];
     p.tiltAngle += p.tiltAngleIncrement;
-    p.y += (Math.cos(p.d)+3+p.r/2)/2;
+    p.y += 3;
     p.tilt = Math.sin(p.tiltAngle)*15;
     if(p.y > canvas.height){
-      p.x = Math.random()*canvas.width;
       p.y = -20;
+      p.x = Math.random()*canvas.width;
     }
   }
 }
@@ -113,8 +141,9 @@ function animateConfetti(){
 }
 
 document.getElementById('yesBtn').addEventListener('click', ()=>{
+  response.style.display = "block";
+  createConfetti();
   animateConfetti();
-  alert(`Yay! 💕 ${name} said YES!`);
 });
 </script>
 
